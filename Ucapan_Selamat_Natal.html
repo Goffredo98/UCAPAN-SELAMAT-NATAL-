@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ucapan Selamat Natal</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #061b15;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navigasi */
+nav {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+    position: absolute;
+    z-index: 10;
+}
+
+nav h2 {
+    color: #e8c66a;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center, #174b36, #061b15 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 8% 60px;
+    position: relative;
+    gap: 70px;
+}
+
+.content {
+    max-width: 600px;
+    text-align: center;
+    z-index: 2;
+}
+
+.subtitle {
+    color: #e9c76a;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.content h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    font-family: Georgia, serif;
+    color: white;
+}
+
+.content h1 span {
+    color: #eac568;
+    display: block;
+    font-style: italic;
+}
+
+.content h2 {
+    color: #f0dca5;
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+.description {
+    margin: 25px auto;
+    max-width: 500px;
+    line-height: 1.9;
+    color: #d5e5d9;
+}
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: #d9b65d;
+    margin: 30px auto;
+}
+
+.verse {
+    color: #f5dfaa;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.content h3 {
+    color: #e5bd5c;
+    margin-top: 15px;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+/* Tombol */
+.button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 35px;
+    background: #bd2635;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    transition: 0.4s;
+    box-shadow: 0 0 20px #bd263555;
+}
+
+.button:hover {
+    background: #e4bd62;
+    color: #10291d;
+    transform: translateY(-5px);
+}
+
+/* Pohon Natal */
+.tree {
+    width: 250px;
+    height: 380px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    animation: float 3s infinite ease-in-out;
+}
+
+.star {
+    color: #ffdf71;
+    font-size: 60px;
+    text-shadow: 0 0 30px gold;
+    z-index: 2;
+}
+
+.layer {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 150px solid #147346;
+    filter: drop-shadow(0 0 10px #0c422a);
+}
+
+.one {
+    top: 55px;
+}
+
+.two {
+    top: 130px;
+    border-left-width: 130px;
+    border-right-width: 130px;
+    border-bottom-width: 170px;
+    border-bottom-color: #0d603a;
+}
+
+.three {
+    top: 215px;
+    border-left-width: 150px;
+    border-right-width: 150px;
+    border-bottom-width: 180px;
+    border-bottom-color: #0a4e30;
+}
+
+.trunk {
+    position: absolute;
+    top: 350px;
+    width: 45px;
+    height: 65px;
+    background: #80502c;
+    border-radius: 5px;
+}
+
+/* Animasi */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Bagian Pesan */
+.message {
+    text-align: center;
+    padding: 100px 20px;
+    background: #09271c;
+}
+
+.message h2 {
+    color: #eac568;
+    font-size: 35px;
+}
+
+.message p {
+    max-width: 650px;
+    margin: 25px auto;
+    line-height: 2;
+    color: #d6e5dc;
+}
+
+.message h1 {
+    color: #eac568;
+    font-family: Georgia, serif;
+    margin-top: 35px;
+}
+
+.footer {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Salju */
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background-image:
+        radial-gradient(3px 3px at 40px 60px, white 90%, transparent),
+        radial-gradient(2px 2px at 120px 150px, white 90%, transparent),
+        radial-gradient(3px 3px at 250px 250px, white 90%, transparent),
+        radial-gradient(2px 2px at 350px 100px, white 90%, transparent),
+        radial-gradient(3px 3px at 500px 300px, white 90%, transparent);
+    background-size: 550px 400px;
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 100px 400px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .tree {
+        transform: scale(0.8);
+        margin-bottom: 30px;
+    }
+
+    .content h1 {
+        font-size: 48px;
+    }
+}
+
+
+/* Navigasi dan sentuhan pada ponsel */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+}
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 6%;
+    z-index: 20;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a,
+.button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 24px;
+}
+
+.nav-links a:active,
+.button:active {
+    transform: scale(0.97);
+}
+
+.button {
+    min-height: 48px;
+    padding: 15px 28px;
+    text-align: center;
+}
+
+.message {
+    scroll-margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        position: absolute;
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar h2 {
+        width: 100%;
+        font-size: 19px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+        min-height: 100svh;
+        min-height: 100vh;
+        padding: 145px 6% 55px;
+        gap: 12px;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .content h1 {
+        font-size: clamp(42px, 12vw, 56px);
+        line-height: 1.05;
+    }
+
+    .content h2 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .verse {
+        font-size: 14px;
+    }
+
+    .tree {
+        width: 200px;
+        height: 280px;
+        transform: scale(0.68);
+        transform-origin: top center;
+        margin-bottom: -75px;
+    }
+
+    .message {
+        padding: 75px 22px;
+    }
+
+    .message h2 {
+        font-size: 27px;
+    }
+
+    .message p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero {
+        padding-top: 135px;
+    }
+
+    .content h1 {
+        font-size: 42px;
+    }
+
+    .tree {
+        transform: scale(0.58);
+        margin-bottom: -95px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Efek Salju -->
+    <div class="snow"></div>
+
+    <!-- Navigasi -->
+    <nav>
+        <h2>🎄 Ucapan Selamat Natal</h2>
+        <a href="#home">Home</a>
+         <li><a href="#home">Beranda</a></li>
+            <li><a href="#profil">Tentang</a></li>
+             
+    </nav>
+
+    <!-- Halaman Utama -->
+    <section class="hero" id="home">
+
+        <div class="content">
+
+            <p class="subtitle">✨ SEASON'S GREETINGS ✨</p>
+
+            <h1>
+                Merry <span>Christmas</span>
+            </h1>
+
+            <h2>Selamat Hari Natal</h2>
+
+            <p class="description">
+                Semoga damai dan kasih Natal selalu menyertai
+                setiap langkah kehidupan kita.
+                Semoga kebahagiaan, sukacita, dan harapan baru
+                hadir di dalam hati setiap orang dan disetiap keluarga kita serta
+                selalu di lindungi tuhan di dalam setiap langkah kita semua
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="verse">
+                "Kemuliaan bagi Allah di tempat yang mahatinggi
+                dan damai sejahtera di bumi."
+            </p>
+
+            <h3>LUKE 2:14</h3>
+
+            <a href="#pesan" class="button">Lihat Ucapan ❤️</a>
+
+        </div>
+
+        <div class="tree">
+            <div class="star">★</div>
+            <div class="layer one"></div>
+            <div class="layer two"></div>
+            <div class="layer three"></div>
+            <div class="trunk"></div>
+        </div>
+
+    </section>
+
+    <!-- Bagian Ucapan -->
+    <section class="message" id="pesan">
+
+        <h2>🎁 Christmas Wishes 🎁</h2>
+
+        <p>
+            Natal bukan hanya tentang hadiah,
+            tetapi tentang kasih, pengampunan,
+            kebersamaan, dan harapan bagi sesama kita
+        </p>
+
+        <h1>God Bless You ❤️</h1>
+
+        <p class="footer">
+            ST.Yohannes Penginjil Sp pungut | Made with Love
+        </p>
+
+    </section>
+
+</body>
+</html>
